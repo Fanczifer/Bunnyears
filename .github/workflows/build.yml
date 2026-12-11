@@ -1,0 +1,32 @@
+name: Build Bunny Ears
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bunnyears-mod
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.1.1
+
+      - name: Build the mod
+        run: gradle build
+
+      - name: Save the finished jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: bunnyears-jar
+          path: bunnyears-mod/build/libs/*.jar
